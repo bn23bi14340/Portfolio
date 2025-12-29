@@ -48,7 +48,7 @@ export const PROJECTS: Project[] = [
     title: "AI Image Generator",
     category: "AI",
     description:
-      "Art generation app using Gemini Vision API and Stable Diffusion.",
+      "Art generation app using Vision API and Stable Diffusion.",
     longDescription:
       "A tool allowing users to input text descriptions and receive unique digital artworks in seconds, integrating AI-powered image editing.",
     challenge:
@@ -60,7 +60,7 @@ export const PROJECTS: Project[] = [
     gallery: [
       "https://images.unsplash.com/photo-1547954575-855750c57bd3?q=80&w=800&auto=format&fit=crop",
     ],
-    tech: ["Next.js", "Gemini API", "WebGL", "Vercel"],
+    tech: ["Next.js", "Vision API", "WebGL", "Vercel"],
     link: "#",
     github: "#",
   },
@@ -187,7 +187,7 @@ export const SKILLS: Skill[] = [
     category: "tool",
   },
   {
-    name: "Gemini / AI",
+    name: "AI Integration",
     level: 80,
     icon: <Cpu className="w-6 h-6" />,
     category: "tool",
