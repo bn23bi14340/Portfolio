@@ -8,10 +8,97 @@ interface ChatMessage {
   text: string;
 }
 
-const PRESET_REPLIES: Record<string, string> = {
-  hello: "Hello 👋 I'm Ngoc's portfolio assistant!",
-  contact: "You can contact Ngoc via the Contact section below 😊",
-  skills: "Ngoc works mainly with React, TypeScript and UI/UX design.",
+type QA = {
+  keywords: string[];
+  reply: string;
+};
+
+const PRESET_REPLIES = [
+  {
+    keywords: ["hello", "hi", "hey", "yo"],
+    reply: "Hello 👋 I'm Ngoc's portfolio assistant!",
+  },
+  {
+    keywords: ["who are you", "who", "you"],
+    reply: "I'm a tiny assistant living inside Ngoc's portfolio ✨",
+  },
+  {
+    keywords: ["name", "your name"],
+    reply: "You can call me Ngoc's Assistant 🤖",
+  },
+  {
+    keywords: ["contact", "email", "reach", "message"],
+    reply: "You can contact Ngoc via the Contact section below 😊",
+  },
+  {
+    keywords: ["location", "where", "live", "city"],
+    reply: "Ngoc is currently based in Ha Noi City 🇻🇳",
+  },
+  {
+    keywords: ["skill", "skills", "tech", "stack", "technology"],
+    reply:
+      "Ngoc works mainly with React, TypeScript, Tailwind CSS and UI/UX design.",
+  },
+  {
+    keywords: ["react", "next", "frontend"],
+    reply:
+      "Ngoc specializes in frontend development with React, Next.js and modern UI frameworks ✨",
+  },
+  {
+    keywords: ["backend", "server", "api"],
+    reply:
+      "Ngoc has experience with Node.js, PostgreSQL and building REST APIs.",
+  },
+  {
+    keywords: ["project", "projects", "work", "portfolio"],
+    reply:
+      "You can scroll down to see Ngoc's featured projects in the Projects section 💼",
+  },
+  {
+    keywords: ["experience", "exp", "worked"],
+    reply:
+      "Ngoc has experience in media, design and technical clubs from high school to university.",
+  },
+  {
+    keywords: ["education", "study", "university", "school"],
+    reply:
+      "Ngoc is studying Information and Communication Technology at USTH 🎓",
+  },
+  {
+    keywords: ["usth"],
+    reply: "USTH stands for University of Science and Technology of Hanoi.",
+  },
+  {
+    keywords: ["thanks", "thank", "thx"],
+    reply: "You're welcome! 💖",
+  },
+  {
+    keywords: ["bye", "goodbye", "see you"],
+    reply: "Bye bye 👋 Have a lovely day!",
+  },
+  {
+    keywords: ["help", "what can you do"],
+    reply:
+      "I can answer questions about Ngoc, her skills, projects, or how to contact her 😊",
+  },
+  {
+    keywords: ["cv", "resume"],
+    reply:
+      "Ngoc's CV information is summarized across this portfolio. Scroll around to explore!",
+  },
+];
+
+const FALLBACK_REPLY =
+  "This feature is currently under development. Stay tuned! ✨";
+
+const findReply = (input: string): string => {
+  const text = input.toLowerCase();
+
+  const found = PRESET_REPLIES.find((item) =>
+    item.keywords.some((k) => text.includes(k))
+  );
+
+  return found ? found.reply : FALLBACK_REPLY;
 };
 
 const AIChatBot: React.FC = () => {
@@ -35,12 +122,7 @@ const AIChatBot: React.FC = () => {
     setMessages((prev) => [...prev, { role: "user", text: userMessage }]);
     setIsLoading(true);
 
-    const key = userMessage.toLowerCase();
-    const reply = Object.keys(PRESET_REPLIES).find((k) => key.includes(k))
-      ? PRESET_REPLIES[
-          Object.keys(PRESET_REPLIES).find((k) => key.includes(k))!
-        ]
-      : "This feature is currently under development. Stay tuned! ✨";
+    const reply = findReply(userMessage);
 
     setTimeout(() => {
       setMessages((prev) => [...prev, { role: "bot", text: reply }]);
