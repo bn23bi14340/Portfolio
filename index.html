@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tran Bao Ngoc | Creative Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['"Plus Jakarta Sans"', "sans-serif"],
+              display: ['"Outfit"', "sans-serif"],
+            },
+            colors: {
+              background: "rgb(var(--background) / <alpha-value>)",
+              surface: "rgb(var(--surface) / <alpha-value>)",
+              primary: "rgb(var(--primary) / <alpha-value>)",
+              secondary: "rgb(var(--secondary) / <alpha-value>)",
+              accent: "#f9a8d4",
+              purple: "#a855f7",
+
+              slate: {
+                50: "#fdf4ff",
+                100: "#fae8ff",
+                200: "#f5d0fe",
+                300: "#f0abfc",
+                400: "#e879f9",
+                500: "#d946ef",
+                600: "#c026d3",
+                700: "#a21caf",
+                800: "#86198f",
+                900: "#4a044e", // Dark text for light mode
+                950: "#1e0b36",
+              },
+            },
+            animation: {
+              blob: "blob 10s infinite",
+              "spin-slow": "spin 15s linear infinite",
+              "fade-in-up": "fadeInUp 0.5s ease-out forwards",
+              "pulse-slow": "pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite",
+            },
+            keyframes: {
+              blob: {
+                "0%": { transform: "translate(0px, 0px) scale(1)" },
+                "33%": { transform: "translate(30px, -50px) scale(1.1)" },
+                "66%": { transform: "translate(-20px, 20px) scale(0.9)" },
+                "100%": { transform: "translate(0px, 0px) scale(1)" },
+              },
+              fadeInUp: {
+                "0%": { opacity: "0", transform: "translateY(10px)" },
+                "100%": { opacity: "1", transform: "translateY(0)" },
+              },
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      :root {
+        /* Light Mode Variables (Cute Pastel Theme) */
+        --background: 255 240 245; /* Soft Pinkish White */
+        --surface: 255 255 255; /* Pure White */
+        --primary: 236 72 153; /* Pink 500 */
+        --secondary: 168 85 247; /* Purple 500 */
+        --text-main: 74 4 78; /* Dark Purple Text */
+        --text-muted: 134 25 143; /* Muted Purple Text */
+      }
+
+      .dark {
+        /* Dark Mode Variables (Deep Dreamy Theme) */
+        --background: 15 5 24; /* Deep Purple Black */
+        --surface: 30 11 54; /* Lighter Purple for cards */
+        --primary: 244 114 182; /* Pink 400 */
+        --secondary: 192 132 252; /* Purple 400 */
+        --text-main: 255 255 255;
+        --text-muted: 192 132 252; /* Slate 400 equivalent */
+      }
+
+      /* Custom scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: rgb(var(--background));
+      }
+      ::-webkit-scrollbar-thumb {
+        background: rgb(var(--primary));
+        border-radius: 4px;
+        border: 2px solid rgb(var(--background));
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: rgb(var(--secondary));
+      }
+
+      /* Global Noise Texture */
+      .bg-noise {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        pointer-events: none;
+        z-index: 0;
+        opacity: 0.04;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='1'/%3E%3C/svg%3E");
+      }
+
+      .glass-card {
+        background: rgba(var(--surface), 0.6);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(var(--primary), 0.1);
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+      }
+
+      .text-glow {
+        text-shadow: 0 0 20px rgba(var(--primary), 0.6);
+      }
+
+      .custom-scrollbar::-webkit-scrollbar {
+        width: 6px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        background-color: rgba(var(--primary), 0.3);
+        border-radius: 20px;
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "react": "https://esm.sh/react@18.3.1",
+          "react-dom/client": "https://esm.sh/react-dom@18.3.1/client",
+          "react-dom/": "https://esm.sh/react-dom@18.3.1/",
+          "react/": "https://esm.sh/react@18.3.1/",
+          "@google/genai": "https://esm.sh/@google/genai",
+          "lucide-react": "https://esm.sh/lucide-react@0.363.0",
+          "framer-motion": "https://esm.sh/framer-motion@11.0.8"
+        }
+      }
+    </script>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='0.9em' font-size='90'%3E🌸%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="/index.css" />
+  </head>
+  <body
+    class="bg-background text-slate-900 dark:text-indigo-100 antialiased overflow-x-hidden selection:bg-primary selection:text-white transition-colors duration-300"
+  >
+    <div class="bg-noise"></div>
+    <div id="root" class="relative z-10"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
